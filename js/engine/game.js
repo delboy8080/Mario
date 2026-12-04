@@ -37,6 +37,13 @@ class Game {
          
       }
   }
+
+  hide(event) {
+    this.pause = !this.pause;
+    if (!this.pause) {
+        this.lastFrameTime = performance.now();
+    }
+}
   // This method resizes the canvas to fill the window, with a small margin.
   resizeCanvas() {
     this.canvas.width = window.innerWidth - 50;

@@ -9,26 +9,41 @@ import Pipe from "./Pipe.js"
 import PowerUpTile from "./PowerUpTile.js"
 import Goomba from "./Goomba.js"
 import Flagpole from "./Flagpole.js"
-
+import Wall from "./Wall.js"
 import Checkpoint from "./checkpoint.js"
+import PowerUp from "./PowerUp.js"
+import Coin from "./Coin.js"
+import Connector from "./Connector.js"
+import PlayerUI from "./UI.js";
 class Level extends Game
 {
     constructor(canvasId)
     {
         super(canvasId);
         
-        this.player = new Player(2500,-60, 32,32,Images.player);
+        this.player = new Player(50,-50, 32,32,Images.player);
         this.camera.target = this.player;
-        this.camera.confiner = new Confiner(0, -(this.canvas.height), 6810, this.canvas.height+20);
+        this.camera.confiner = new Confiner(0, -(this.canvas.height), 7010, this.canvas.height*2);
         let ground = [
             new Platform(0,0,2200,32, Images.Tile),
             new Platform(2310,0,490,32, Images.Tile),
             new Platform(2940,0,2040,32, Images.Tile),
-            new Platform(5110,0,1700,32, Images.Tile),
+            new Platform(5110,0,1900,32, Images.Tile),
 
             new Platform(2556,-256,320,32, Images.Tile2),
             new Platform(3006,-256,128,32, Images.Tile2),
+            new Decoration(0, 32, 7010, this.canvas.height),
+            new Wall(0, 32,32, 320, Images.undergroundWall),
             
+            new Platform(0,352,640,32, Images.undergroundFloor),
+            new Platform(128,256,274,32, Images.undergroundWall, "pipe"),
+            new Platform(128,288,274,32, Images.undergroundWall, "pipe"),
+            new Platform(128,320,274,32, Images.undergroundWall, "pipe"),
+            new Platform(128,32,274,32, Images.undergroundWall, "pipe"),
+            new Pipe(576,32,32,320, null, false),
+            new Connector(544, 278, 64, 64, Images.PipeConnector, {x:5494, y:-114}),
+           
+           
         ];
         this.addGameObject(new Checkpoint(2650,-512, 10, 512));
          let PowerUps = 
@@ -102,7 +117,7 @@ class Level extends Game
             new Pipe(640, -60, 64, 64),
             new Pipe(1040, -96, 64, 96),
             new Pipe(1440, -128, 64, 128),
-            new Pipe(1840, -128, 64, 128),
+            new Pipe(1840, -128, 64, 128,true, {x: 32, y:50}),
             
             new Pipe(5494, -60, 64, 64),
             
@@ -120,7 +135,30 @@ class Level extends Game
             new Goomba(5900, -32, 32, 32),
 
         ]
-        
+        let coins = 
+        [
+            new Coin(160, 130, 32, 32, Images.Coin),
+            new Coin(202, 130, 32, 32, Images.Coin),
+            new Coin(244, 130, 32, 32, Images.Coin),
+            new Coin(286, 130, 32, 32, Images.Coin),
+            new Coin(328, 130, 32, 32, Images.Coin),
+            new Coin(128, 172, 32, 32, Images.Coin),
+            new Coin(170, 172, 32, 32, Images.Coin),
+            new Coin(212, 172, 32, 32, Images.Coin),
+            new Coin(254, 172, 32, 32, Images.Coin),
+            new Coin(296, 172, 32, 32, Images.Coin),
+            new Coin(338, 172, 32, 32, Images.Coin),
+            new Coin(370, 172, 32, 32, Images.Coin),
+            new Coin(128, 214, 32, 32, Images.Coin),
+            new Coin(170, 214, 32, 32, Images.Coin),
+            new Coin(212, 214, 32, 32, Images.Coin),
+            new Coin(254, 214, 32, 32, Images.Coin),
+            new Coin(296, 214, 32, 32, Images.Coin),
+            new Coin(338, 214, 32, 32, Images.Coin),
+            new Coin(370, 214, 32, 32, Images.Coin),
+          
+        ];
+       
         for(let p of PowerUps)
         {
              this.addGameObject(p);
@@ -142,6 +180,10 @@ class Level extends Game
         {
              this.addGameObject(g);
         }
+         for(let c of coins)
+        {
+             this.addGameObject(c);
+        }
          this.createPyramid(4340 , 4, true, false);
         
         this.createPyramid(4528 , 4, false, false);
@@ -157,8 +199,10 @@ class Level extends Game
         this.addGameObject(fp);
         let flag = new Decoration(6618, -64, 32, 32, Images.Flag);
         this.addGameObject(flag);
-        this.addGameObject(this.player);
+        this.addGameObject(new Decoration(6794, -160, 160,160, Images.Castle));
         fp.setFlag(flag);
+        this.addGameObject(this.player);
+       this.addGameObject(new PlayerUI(10,10));
     }
 
     createPyramid(startX, height, isLeft, cutTop=false)
@@ -187,6 +231,7 @@ class Level extends Game
         }
 
     }
+
 }
 
 export default Level

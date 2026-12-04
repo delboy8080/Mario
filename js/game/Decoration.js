@@ -8,7 +8,7 @@ class Decoration extends GameObject
     {
         super(x, y);
         this.addComponent(new Physics({x:0, y:0},{x:0, y:0},{x:0, y:0}));
-        this.addComponent(new Renderer('red', w, h, img));
+        this.addComponent(new Renderer('black', w, h, img));
         this.tag = "decoration";
     }
 

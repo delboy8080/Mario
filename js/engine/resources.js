@@ -16,6 +16,7 @@ const Images = {
   Bush3: new Image(),
   PipeTop: new Image(),
   PipeBottom: new Image(),
+  PipeConnector: new Image(),
   PowerUpTile: new Image(),
   PowerUpMushroom: new Image(),
   PowerUpFlower: new Image(),
@@ -25,6 +26,9 @@ const Images = {
   Flagpole: new Image(),
   Flag: new Image(),
   Coin: new Image(),
+  Castle: new Image(),
+  undergroundWall: new Image(),
+  undergroundFloor: new Image(),
 };
 
 const RunImages = 
@@ -63,5 +67,9 @@ Images.HardBlock.src = './resources/images/Mario Game Assets/HArdBlock.png'
 Images.Flagpole.src = './resources/images/Mario Game Assets/FlagPole.png'
 Images.Flag.src = './resources/images/Mario Game Assets/Flag.png'
 Images.Coin.src = './resources/images/Mario Game Assets/Coin.png'
+Images.Castle.src = './resources/images/Mario Game Assets/Castle.png'
+Images.undergroundWall.src = './resources/images/Mario Game Assets/UndergroundBrick.png'
+Images.undergroundFloor.src = './resources/images/Mario Game Assets/UndergroundBlock.png'
+Images.PipeConnector.src =  './resources/images/Mario Game Assets/PipeConnection.png'
 // Export the Images and AudioFiles objects so they can be imported and used in other modules.
 export { Images, AudioFiles, RunImages };

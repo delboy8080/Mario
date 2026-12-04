@@ -31,10 +31,13 @@ class Player extends GameObject
         this.invincibleTime = 2;
         this.show = true;
         this.lives = 3;
+        this.coins = 0;
+        this.time = 400;
 
     }
     update(deltaTime)
     {
+        this.time-=deltaTime;
         let input = this.getComponent(Input);
         let phy = this.getComponent(Physics);
         
@@ -60,7 +63,7 @@ class Player extends GameObject
         this.collidePipes();
         this.collidePowerUps();
         this.collideCheckpoint();
-
+        this.collideCoins();
         if(this.isInvincible)
         {
             this.invincibleCount += deltaTime;
@@ -90,7 +93,7 @@ class Player extends GameObject
             this.updateJump(deltaTime);
         }
         super.update(deltaTime);
-        if(this.y > 40)
+        if(this.y > 400)
         {
             this.lives--;
             this.respawn();
@@ -133,6 +136,11 @@ class Player extends GameObject
     {
         this.score+=score;
     }
+    addCoin()
+    {
+        this.score +=100;
+        this.coins++;
+    }
     collidePipes()
     {
         let phy = this.getComponent(Physics);
@@ -149,11 +157,23 @@ class Player extends GameObject
                       phy.acceleration.y = 0;
                       this.y = p.y - this.getComponent(Animator).height;
                       this.isJumping = false;
+                      if(p.location!=null)
+                      {
+                        this.x = p.location.x;
+                        this.y = p.location.y;
+                        
+                      }
                     
                  }
                  else 
                  {
                     phy.velocity.x = 0;
+                     if(p.location!=null)
+                      {
+                        this.x = p.location.x;
+                        this.y = p.location.y;
+                        
+                      }
                     if(this.x < p.x)
                     {
                         this.x--;
@@ -177,11 +197,26 @@ class Player extends GameObject
             if(phy.isColliding(p.getComponent(Physics)))
             {
                 console.log("Hit CP");
-                    this.lastSpot = {x:p.x, y:-90}
+                this.lastSpot = {x:p.x, y:-90}
             }
         }
     }
-      collidePowerUps()
+    collideCoins()
+    {
+         let phy = this.getComponent(Physics);
+        let platforms = this.getByTag("coin");
+        for(let p of platforms)
+        {
+            if(phy.isColliding(p.getComponent(Physics)))
+            {
+              this.score += 100;
+              this.game.removeGameObject(p);
+              this.coins++;
+
+            }
+        }
+    }
+    collidePowerUps()
     {
          let phy = this.getComponent(Physics);
         let platforms = this.getByTag("powerUp");

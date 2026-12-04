@@ -35,7 +35,7 @@ class Camera {
     }
    
     // The y-coordinate of the camera is set in the same way, but with the target's and camera's heights instead of their widths.
-    this.y = this.target.y + this.target.getComponent(Renderer).height / 2 - this.height / 2;
+    this.y = this.target.y + (this.target.getComponent(Renderer).height / 2) - this.height *.75;
     if(this.confiner !==null &&this.y < this.confiner.y )
     {
         this.y = this.confiner.y;
