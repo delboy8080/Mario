@@ -1,0 +1,64 @@
+import GameObject from "../engine/gameobject.js"
+import Physics from "../engine/physics.js"
+import Renderer from "../engine/renderer.js"
+import Animator from "../engine/Animator.js"
+import Animation from "../engine/Animation.js"
+
+class PowerUp extends GameObject
+{
+    constructor(x, y, w, h, img, type, imgs, isCoin)
+    {
+        super(x, y);
+        if(type!="coin")
+        {
+            this.addComponent(new Physics({x:0, y:-32},{x:0, y:0},{x:0, y:0}));
+        
+        }
+        else
+        {
+            this.addComponent(new Physics({x:0, y:0},{x:0, y:0},{x:0, y:-128}));
+
+        }
+        if(img !=null)
+        {
+            this.addComponent(new Renderer('red', w, h, img));
+        }
+        else{
+            this.animator = new Animator('red', w, h);
+this.addComponent(this.animator);
+            this.animator.addAnimation("anim", new Animation('red', w, h, imgs, 12));
+            this.animator.setAnimation("anim");
+            
+        }
+        this.tag = "powerUp";
+        this.type = type;
+        this.timePassed = 0;
+        this.flipped= false;
+        
+    }
+    update(deltaTime)
+    {
+        if(this.type!= "coin")
+        {
+        this.timePassed +=deltaTime;
+        if(this.timePassed >= 1)
+        {
+            this.getComponent(Physics).velocity.y =0;
+        }
+        }
+        else
+        {
+            this.timePassed +=deltaTime;
+            if( this.timePassed > 1)
+            {
+                let player = this.getByTag("player")[0];
+                player.addScore(100);
+                this.game.removeGameObject(this);
+            }
+        }
+        super.update(deltaTime);
+    }
+
+}
+
+export default PowerUp
