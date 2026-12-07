@@ -30,4 +30,10 @@ let goombaDead= [new Image()];
 goombaDead[0].src = './resources/images/Mario Game Assets/Goomba_Flat.png';
 
 
-export  {mario_walk, mario_idle, mario_jump,fireFlower, goombaWalk,goombaDead} 
+let fb = [new Image(),new Image(),new Image(),new Image()] 
+fb[0].src = './resources/images/Mario Game Assets/Tiles/fb1.png';
+fb[1].src = './resources/images/Mario Game Assets/Tiles/fb2.png';
+fb[2].src = './resources/images/Mario Game Assets/Tiles/fb3.png';
+fb[3].src = './resources/images/Mario Game Assets/Tiles/fb4.png';
+
+export  {mario_walk, mario_idle, mario_jump,fireFlower, goombaWalk,goombaDead, fb} 

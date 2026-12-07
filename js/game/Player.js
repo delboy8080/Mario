@@ -4,7 +4,7 @@ import Renderer from "../engine/renderer.js"
 import Input from "../engine/input.js"
 import Animator from "../engine/Animator.js"
 import Animation from "../engine/Animation.js"
-
+import Projectile from "./Projectile.js"
 
 import {mario_walk, mario_idle, mario_jump} from "./Animations.js"
 class Player extends GameObject
@@ -24,7 +24,7 @@ class Player extends GameObject
         this.isOnPlatform = false;
         this.jumpForce = 300;
         this.tag="player";
-        this.hasFirePower = false;
+        this.hasFirePower = true;
         this.score=0;
         this.isInvincible = false;
         this.invincibleCount = 0;
@@ -63,7 +63,7 @@ class Player extends GameObject
        
         if(this.hasFirePower && input.isKeyDown("Space"))
         {
-            this.fire();
+             this.fire();
         }
         this.collidePlatforms();
         this.collidePipes();
@@ -104,12 +104,14 @@ class Player extends GameObject
             this.lives--;
             this.respawn();
         }
-        this.fireCount -=this.deltaTime;
+        console.log(this.fireCount);
+        this.fireCount -=deltaTime;
     }
     fire()
-    {
+    {   console.log(this.fireCount)
         if(this.fireCount < 0)
         {
+            let rend = this.getComponent(Renderer);
             this.fireCount = this.fireCoolDown;
             let proj = new Projectile(this.x + rend.width/2,this.y + rend.height/2, 16,16);
             this.game.addGameObject(proj);

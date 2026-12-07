@@ -1,23 +1,27 @@
 import GameObject from "../engine/gameobject.js"
 import Physics from "../engine/physics.js"
 import Renderer from "../engine/renderer.js"
-
-class Decoration extends GameObject
+import Animator from "../engine/animator.js"
+import Animation from "../engine/animation.js"
+import {fb} from "./Animations.js"
+class Projectile extends GameObject
 {
     constructor(x, y, w, h, img)
     {
         super(x, y);
         this.animator = new Animator();
-        this.addComponent(new Physics({x:16, y:1},{x:0, y:0},{x:0, y:300}));
+        this.addComponent(new Physics({x:16, y:1},{x:0, y:0},{x:0, y:0}));
         this.addComponent(this.animator);
-
+        let anim = new Animation('white', w, h, fb, 16);
+        this.animator.addAnimation("fire", anim);
+        this.animator.setAnimation("fire");
         this.tag = "decoration";
     }
 
     update(deltaTime)
     {
-
+        super.update(deltaTime);
     }
 }
 
-export default Decoration
+export default Projectile
