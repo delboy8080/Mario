@@ -33,6 +33,8 @@ class Player extends GameObject
         this.lives = 3;
         this.coins = 0;
         this.time = 400;
+        this.fireCoolDown = 0.5;
+        this.fireCount = 0;
 
     }
     update(deltaTime)
@@ -59,6 +61,10 @@ class Player extends GameObject
             phy.velocity.x = 0;
         }
        
+        if(this.hasFirePower && input.isKeyDown("Space"))
+        {
+            this.fire();
+        }
         this.collidePlatforms();
         this.collidePipes();
         this.collidePowerUps();
@@ -82,7 +88,7 @@ class Player extends GameObject
         }
 
 
-         if(this.isOnPlatform && input.isKeyDown('ArrowUp'))
+        if(this.isOnPlatform && input.isKeyDown('ArrowUp'))
         {
             this.animator.setAnimation("jump");
             this.startJump();
@@ -97,6 +103,16 @@ class Player extends GameObject
         {
             this.lives--;
             this.respawn();
+        }
+        this.fireCount -=this.deltaTime;
+    }
+    fire()
+    {
+        if(this.fireCount < 0)
+        {
+            this.fireCount = this.fireCoolDown;
+            let proj = new Projectile(this.x + rend.width/2,this.y + rend.height/2, 16,16);
+            this.game.addGameObject(proj);
         }
 
     }
@@ -144,6 +160,7 @@ class Player extends GameObject
     collidePipes()
     {
         let phy = this.getComponent(Physics);
+        let input = this.getComponent(Input);
         let platforms = this.getByTag("pipe");
         for(let p of platforms)
         {
@@ -157,7 +174,7 @@ class Player extends GameObject
                       phy.acceleration.y = 0;
                       this.y = p.y - this.getComponent(Animator).height;
                       this.isJumping = false;
-                      if(p.location!=null)
+                      if(p.location!=null && input.isKeyDown("ArrowDown"))
                       {
                         this.x = p.location.x;
                         this.y = p.location.y;
@@ -168,12 +185,6 @@ class Player extends GameObject
                  else 
                  {
                     phy.velocity.x = 0;
-                     if(p.location!=null)
-                      {
-                        this.x = p.location.x;
-                        this.y = p.location.y;
-                        
-                      }
                     if(this.x < p.x)
                     {
                         this.x--;
@@ -209,7 +220,7 @@ class Player extends GameObject
         {
             if(phy.isColliding(p.getComponent(Physics)))
             {
-              this.score += 100;
+              this.score += 200;
               this.game.removeGameObject(p);
               this.coins++;
 
@@ -232,12 +243,13 @@ class Player extends GameObject
                     rend.width *=1.5;
                     rend.height *=1.5;
                     this.speed *=1.5;
-                    
+                    this.score+=1000;
                     this.isSuper = true; 
                 }
               }
               else if(p.type == "fireFlower")
               {
+                    this.score+=1000;
                     this.hasFirePower = true;
               }
               this.game.removeGameObject(p);

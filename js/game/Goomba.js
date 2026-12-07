@@ -52,7 +52,7 @@ class Goomba extends GameObject
         let coll = false;
          let phy = this.getComponent(Physics);
          let plyr = this.getByTag("player")[0];
-         if(phy.isColliding(plyr.getComponent(Physics)))
+         if(!this.isDead && phy.isColliding(plyr.getComponent(Physics)))
          {
             if(plyr.y + plyr.getComponent(Animator).height < this.y+this.getComponent(Renderer).height/2)
             {
@@ -60,6 +60,7 @@ class Goomba extends GameObject
                  phy.velocity.x = 0;
                 this.animator.setAnimation("dead");
                 plyr.startJump();
+                plyr.addScore(100);
                 this.handled = true;
          
 
