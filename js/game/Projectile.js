@@ -10,7 +10,7 @@ class Projectile extends GameObject
     {
         super(x, y);
         this.animator = new Animator();
-        this.addComponent(new Physics({x:16, y:1},{x:0, y:0},{x:0, y:0}));
+        this.addComponent(new Physics({x:240, y:240},{x:0, y:0},{x:0, y:1129}));
         this.addComponent(this.animator);
         let anim = new Animation('white', w, h, fb, 16);
         this.animator.addAnimation("fire", anim);

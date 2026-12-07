@@ -10,6 +10,7 @@ class Physics extends Component {
     this.velocity = velocity; // Initialize the velocity.
     this.acceleration = acceleration; // Initialize the acceleration.
     this.gravity = gravity; // Initialize the gravity.
+     this.maxFallSpeed = 240;
   }
 
   // The update method handles how the component's state changes over time.
@@ -18,6 +19,9 @@ class Physics extends Component {
     this.velocity.x += this.acceleration.x * deltaTime;
     this.velocity.y += (this.acceleration.y + this.gravity.y) * deltaTime;
     // Move the game object based on the velocity.
+     if (this.velocity.y > this.maxFallSpeed) {
+      this.velocity.y = this.maxFallSpeed;
+    }
     this.gameObject.x += this.velocity.x * deltaTime;
     this.gameObject.y += this.velocity.y * deltaTime;
   }
