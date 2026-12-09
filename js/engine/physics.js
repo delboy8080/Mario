@@ -19,8 +19,8 @@ class Physics extends Component {
     this.velocity.x += this.acceleration.x * deltaTime;
     this.velocity.y += (this.acceleration.y + this.gravity.y) * deltaTime;
     // Move the game object based on the velocity.
-     if (this.velocity.y > this.maxFallSpeed) {
-      this.velocity.y = this.maxFallSpeed;
+     if (this.velocity.y > this.maxFallSpeed*2) {
+      this.velocity.y = this.maxFallSpeed*2;
     }
     this.gameObject.x += this.velocity.x * deltaTime;
     this.gameObject.y += this.velocity.y * deltaTime;

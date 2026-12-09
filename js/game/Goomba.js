@@ -21,6 +21,7 @@ class Goomba extends GameObject
         this.deadCount = 0;
         this.tag = "goomba";
         this.handled = false;
+        this.deathTime = 2;
     }
 
     update (deltaTime)
@@ -30,13 +31,17 @@ class Goomba extends GameObject
         {
             phy.velocity.x *=-1;
         }
-        this.collidePipes();
-        this.checkPlayerCollision();
-        this.collidePlatforms();
+        if(!this.shot)
+        {
+            this.collidePipes();
+            this.checkPlayerCollision();
+            this.collidePlatforms();
+        }
+       
         if(this.isDead)
         {
             this.deadCount +=deltaTime;
-            if(this.deadCount >=2)
+            if(this.deadCount >=this.deathTime)
             {
                 this.game.removeGameObject(this);
             }
@@ -46,6 +51,19 @@ class Goomba extends GameObject
             this.game.removeGameObject(this);
         }
         super.update(deltaTime);
+    }
+    die()
+    {
+         let plyr = this.getByTag("player")[0];
+        this.deathTime = 8;
+        this.deadCount = 0;
+        this.flipY = true;
+        this.isDead = true;
+        this.getComponent(Physics).velocity.x = 0;
+         this.getComponent(Physics).velocity.y = -150;
+        this.shot = true;
+        this.animator.setActiveFrameRate(0);
+        plyr.addScore(100);
     }
     checkPlayerCollision()
     {
@@ -59,6 +77,7 @@ class Goomba extends GameObject
                 this.isDead = true;
                  phy.velocity.x = 0;
                 this.animator.setAnimation("dead");
+                this.animator.height/=2;
                 plyr.startJump();
                 plyr.addScore(100);
                 this.handled = true;
@@ -70,12 +89,19 @@ class Goomba extends GameObject
                 plyr.dieGoomba();
                 this.handled = true;
             }
+           
             coll = true;
          }
          if(!coll)
          {
             this.handled = false;
          }
+        if(this.isDead)
+        {
+            plyr.getComponent(Physics).velocity.y = 0;
+            plyr.getComponent(Physics).acceleration.y = 0;
+            plyr.y = this.y - plyr.getComponent(Animator).height;
+        }
     }
      collidePlatforms()
     {

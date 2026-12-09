@@ -45,6 +45,11 @@ class Animator extends Renderer {
       }
       //super.draw(ctx);
   }
+  setActiveFrameRate(rate)
+  {
+    this.activeAnimation.frameTime =  1/(this.fps);
+
+  }
 }
 
 // The Renderer class is then exported as the default export of this module.

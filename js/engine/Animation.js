@@ -38,16 +38,27 @@ class Animation extends Renderer {
       const h = this.height;
       // Check if the image should be flipped horizontally based on the direction of the game object.
       const flipX = this.gameObject.direction === -1;
-      if (!flipX) {
+      const flipY = this.gameObject.flipY;
+      if (!flipX && !flipY) {
         // If the image should not be flipped, draw it as is.
         ctx.drawImage(this.image, x, y, w, h);
-      } else {
+      } else if(flipX){
         // If the image should be flipped, save the current drawing state,
         // translate and scale the drawing context to flip the image,
         // draw the image, and then restore the drawing state.
         ctx.save();
         ctx.translate(x + w, y);
+
         ctx.scale(-1, 1);
+        ctx.drawImage(this.image, 0, 0, w, h);
+        ctx.restore();
+      }
+      else if(flipY)
+      {
+        ctx.save();
+        ctx.translate(x, y+h);
+
+        ctx.scale(1, -1);
         ctx.drawImage(this.image, 0, 0, w, h);
         ctx.restore();
       }

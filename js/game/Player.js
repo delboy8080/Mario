@@ -24,7 +24,7 @@ class Player extends GameObject
         this.isOnPlatform = false;
         this.jumpForce = 300;
         this.tag="player";
-        this.hasFirePower = false;
+        this.hasFirePower = true;
         this.score=0;
         this.isInvincible = false;
         this.invincibleCount = 0;
@@ -104,16 +104,19 @@ class Player extends GameObject
             this.lives--;
             this.respawn();
         }
-        console.log(this.fireCount);
-        this.fireCount -=deltaTime;
+       this.fireCount -=deltaTime;
     }
     fire()
-    {   console.log(this.fireCount)
-        if(this.fireCount < 0)
+    {   if(this.fireCount < 0)
         {
             let rend = this.getComponent(Renderer);
             this.fireCount = this.fireCoolDown;
-            let proj = new Projectile(this.x + rend.width/2,this.y + rend.height/2, 16,16);
+
+            let proj ;
+            if(this.direction == 1)
+                proj = new Projectile(this.x + 8,this.y + 8, 16,16, this.direction);
+            else
+                proj = new Projectile(this.x + 4,this.y + 8, 16,16, this.direction);
             this.game.addGameObject(proj);
         }
 
