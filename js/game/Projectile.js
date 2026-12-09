@@ -22,6 +22,7 @@ class Projectile extends GameObject
     {
         this.collidePlatforms();
         this.collideGoomba();
+        this.collidePipes();
         if(this.x > this.game.camera.x + this.game.canvas.width||
             this.x + this.animator.width < this.game.camera.x)
         {
@@ -45,14 +46,26 @@ class Projectile extends GameObject
             }
         }
     }
-
+collidePipes()
+    {
+        let phy = this.getComponent(Physics);
+        let platforms = this.getByTag("pipe");
+        for(let p of platforms)
+        {
+            if(phy.isColliding(p.getComponent(Physics)))
+            {
+              
+                this.game.removeGameObject(this);
+            }
+        }
+    }
      collideGoomba()
     {
         let phy = this.getComponent(Physics);
         let goombas = this.getByTag("goomba");
         for(let g of goombas)
         {
-            if(phy.isColliding(g.getComponent(Physics)))
+            if(!g.isDead && phy.isColliding(g.getComponent(Physics)))
             {
                 g.die();
                 this.game.removeGameObject(this);

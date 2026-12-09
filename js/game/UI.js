@@ -41,7 +41,7 @@ class PlayerUI extends GameObject
         ctx.drawImage( Images.Coin, w/4 + cam.x, 40+ cam.y,24,24);
         ctx.fillText(" x  " + String(player.coins).padStart(3, '0'), w/4+24 + cam.x, 40+ cam.y);
 
-        ctx.fillText("Time", w/4*3+10, 10 + cam.y);
+        ctx.fillText("Time", w/4*3+10+ cam.x, 10 + cam.y);
         ctx.fillText(player.time.toFixed(0),  w/4*3+10 + cam.x, 40+ cam.y);
         super.draw(ctx);
     }

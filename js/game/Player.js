@@ -24,7 +24,7 @@ class Player extends GameObject
         this.isOnPlatform = false;
         this.jumpForce = 300;
         this.tag="player";
-        this.hasFirePower = true;
+        this.hasFirePower = false;
         this.score=0;
         this.isInvincible = false;
         this.invincibleCount = 0;

@@ -32,6 +32,7 @@ class Flagpole extends GameObject
         let plyr = this.getByTag("player")[0];
         if(!this.raiseFlag && phy.isColliding(plyr.getComponent(Physics)))
         {
+            
             this.raiseFlag=true;
             this.flag.getComponent(Physics).velocity.y = -138;
         }

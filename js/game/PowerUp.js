@@ -9,6 +9,7 @@ class PowerUp extends GameObject
     constructor(x, y, w, h, img, type, imgs, isCoin)
     {
         super(x, y);
+        this.startY = y;
         if(type!="coin")
         {
             this.addComponent(new Physics({x:0, y:-32},{x:0, y:0},{x:0, y:0}));
@@ -28,7 +29,7 @@ class PowerUp extends GameObject
         }
         else
         {
-            this.addComponent(new Physics({x:0, y:-128},{x:0, y:0},{x:0, y:0}));
+            this.addComponent(new Physics({x:0, y:-256},{x:0, y:0},{x:0, y:0}));
             this.addComponent(new Renderer('red', 24, 24, img));
             this.x = this.x + 4;
             this.y = this.y - 4;
@@ -56,7 +57,12 @@ class PowerUp extends GameObject
         else
         {
             this.timePassed +=deltaTime;
-            if( this.timePassed > 0.5)
+            console.log(this.y + " " + this.startY + " "+ (this.y >= this.startY));
+            if( this.timePassed > 0.25)
+            {
+                this.getComponent(Physics).velocity.y = 256;
+            }
+            if(this.timePassed > 0.25 && this.y >= this.startY)
             {
                 let player = this.getByTag("player")[0];
                 player.addCoin();
